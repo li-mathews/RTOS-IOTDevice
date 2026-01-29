@@ -1,0 +1,75 @@
+// JsonArray queryCommands(){  
+//   // change client target to QueryServerForCommands
+//   client.begin("http://ec2-34-215-160-110.us-west-2.compute.amazonaws.com/IOTAPI/QueryServerForCommands");
+//   client.addHeader("Content-Type", "application/json");
+
+//   String formatJSON;
+//   String deserialResponse;
+//   bool emptyString;
+
+//   JsonDocument iotQuery;
+//   iotQuery["auth_code"] = authCode; // create auth_code entry, add authCode
+//   serializeJson(iotQuery, formatJSON); // serialize command
+//   Serial.println(formatJSON); // verify formatting  
+//   int responseCode = client.POST(formatJSON); // post request to server
+
+//   // block of code above can be isolated to single function? maybe later
+
+//   // get payload from response to client request, place in string  
+//   String receiveJSON = client.getString();
+//   JsonDocument commandArray;
+
+//   printf("Serialized response: %s\n", receiveJSON);
+//   printf("Here is the Query response code: %d\n", responseCode);
+
+//   client.end();  
+
+//   // if(responseCode > 0){
+//   //   printf("Here is the response code from queryCommands: %d\n", responseCode);
+//   // }else{
+//   //   printf("Something went wrong in queryCommands\n");
+//   // }
+
+//   String a;
+
+//   printf("About to deserialize some JSON, I sure hope I don't run into some Guru Meditation error...\n");
+//   deserializeJson(commandArray, receiveJSON);
+//   //JsonArray getCommands = commandArray["commands"];
+//   JsonArray getCommands = commandArray["commands"].as<JsonArray>();
+
+//   Serial.println("Getting array size: ");
+//   Serial.println(getCommands.size());
+//   Serial.println(" end of line\n");
+
+//   /*for(JsonVariant command : getCommands){
+//     printf("Here is the JSON array: ");
+//     Serial.println(command.as<String>());  
+//     printf("JSON Array is over\n");
+//   }*/
+
+//   return getCommands;
+// }
+
+/*
+  // create a new JSON document to deserialize payload
+  JsonDocument deserialJSON;
+
+  if(responseCode > 0){
+    Serial.println(responseCode);
+    deserializeJson(deserialJSON, receiveJSON);
+    // String deserialResponse = deserialJSON["reply"];
+    //deserialResponse = deserialJSON["command"];
+    
+    emptyString = deserialResponse.isEmpty();
+  }else{
+    Serial.println("Something went wrong\n");
+  }
+
+  if((responseCode > 0) && !emptyString){
+    printf("");
+    return deserialResponse;
+  }else{
+    printf("");
+    return "String was empty";
+  }
+*/
